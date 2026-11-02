@@ -8,11 +8,14 @@ import { Bindings, Variables } from "./prisma/types";
 import { userRouter } from "./routes/userRouter";
 import { blogRouter } from "./routes/blogRouter";
 
+import { cors } from 'hono/cors'
+
 const app = new Hono<{ 
 	Bindings: Bindings,
 	Variables: Variables 	// c.set("db", db)
 }>();
 
+app.use('/*', cors())
 const contract = contractFromJson<Contract>(contractJson);
 
 // one db client per request, closed after the response

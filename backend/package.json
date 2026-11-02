@@ -21,6 +21,8 @@
   },
   "dependencies": {
     "@prisma/orm-postgres": "^8.0.0-rc.20",
+    "@techaura/content-hub-temp": "^1.0.0",
+    "bcryptjs": "^3.0.3",
     "dotenv": "^18.0.9",
     "hono": "^4.13.13"
   }
