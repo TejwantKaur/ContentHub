@@ -19,12 +19,12 @@ export default function Auth({type} : {type: "signup" | "signin"}) {
     try {
       const response = await axios.post(
         `${BACKEND_URL}/api/v1/user/${type == "signup" ? "signup" : "signin"}`,
-        setInputs,
+        inputs,
       ); // wrangler vlaa
       console.log("response.data:", response.data);
 
-      const jwt = response.data.jwt;
-      localStorage.setItem("token", jwt); // set jwt;
+      const token = response.data.token;
+      localStorage.setItem("token", token); // set jwt;
       navigate("/blogs");
     } 
 		catch (e) {
